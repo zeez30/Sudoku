@@ -12,10 +12,17 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Aggregate page views only; no custom events. -->
+    <!-- Aggregate page views only; honour browser signals and an optional local preference. -->
     <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      (function () {
+        if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+        try { if (localStorage.getItem('site-analytics-disabled') === '1') return; } catch { return; }
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        var script = document.createElement('script');
+        script.src = '/_vercel/insights/script.js';
+        script.defer = true;
+        document.head.appendChild(script);
+      })();
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
