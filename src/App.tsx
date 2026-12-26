@@ -73,6 +73,10 @@ export default function App() {
           Start game
         </button>
       )}
+      <details className="w-full max-w-md text-xs text-primary mt-2">
+        <summary className="cursor-pointer text-center">Privacy</summary>
+        <p className="mt-2 leading-relaxed">This site uses <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> to count aggregate visits and page views, with general location and device information. It does not use cookies or track puzzle entries, scores or individual visitors across websites. Vercel hosts the site and processes technical request data. The site also loads fonts from Google Fonts. For privacy enquiries, email <a className="underline" href="mailto:syeda@zaidi.dev">syeda@zaidi.dev</a>.</p>
+      </details>
     </div>
   );
 }
