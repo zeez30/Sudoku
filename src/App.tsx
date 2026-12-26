@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGame } from './hooks/useGame';
 import Board from './components/Board';
 import NumPad from './components/NumPad';
@@ -6,6 +6,22 @@ import Controls from './components/Controls';
 import GameOver from './components/GameOver';
 
 export default function App() {
+  const [analyticsDisabled, setAnalyticsDisabled] = useState(() => {
+    try { return localStorage.getItem('site-analytics-disabled') === '1'; }
+    catch { return true; }
+  });
+  const [analyticsError, setAnalyticsError] = useState('');
+  const toggleAnalytics = () => {
+    try {
+      const next = !analyticsDisabled;
+      if (next) localStorage.setItem('site-analytics-disabled', '1');
+      else localStorage.removeItem('site-analytics-disabled');
+      setAnalyticsDisabled(next);
+      setAnalyticsError('');
+    } catch {
+      setAnalyticsError('Could not save a preference. You can also enable Do Not Track or Global Privacy Control in your browser.');
+    }
+  };
   const {
     grid, selected, setSelected,
     mistakes, status, difficulty, setDifficulty,
@@ -76,6 +92,10 @@ export default function App() {
       <details className="w-full max-w-md text-xs text-primary mt-2">
         <summary className="cursor-pointer text-center">Privacy</summary>
         <p className="mt-2 leading-relaxed">This site uses <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> to count aggregate visits and page views, with general location and device information. It does not use cookies or track puzzle entries, scores or individual visitors across websites. Vercel hosts the site and processes technical request data. The site also loads fonts from Google Fonts. For privacy enquiries, email <a className="underline" href="mailto:syeda@zaidi.dev">syeda@zaidi.dev</a>.</p>
+        <p>Browser Do Not Track and Global Privacy Control are honoured. You can also opt out of counting future visits from this browser; a necessary local storage preference remembers your decision.</p>
+      <button type="button" onClick={toggleAnalytics} aria-pressed={analyticsDisabled} style={{ textDecoration: 'underline', cursor: 'pointer' }}>{analyticsDisabled ? 'Allow aggregate analytics on future visits' : 'Opt out of visitor analytics'}</button>
+      {analyticsDisabled && <p role="status">Visitor analytics are opted out on this browser.</p>}
+      {analyticsError && <p role="status">{analyticsError}</p>}
       </details>
     </div>
   );
